@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">De cero a agente en cuatro pasos</title>
+  <desc id="desc">Flujo de instalación de @nyxur/opencode en Termux: instalar el paquete npm, ejecutar opencode setup para motor glibc y binario arm64, arrancar el agente con opencode y actualizar con opencode update en orden paquete-motor con rollback.</desc>
+
+  <rect width="1200" height="300" rx="28" fill="#0B0C0E"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="27.25" fill="none" stroke="#23272E" stroke-width="1.5"/>
+
+  <text x="56" y="62" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="38" font-weight="700" fill="#F4F1EA">De cero a agente en cuatro pasos</text>
+  <text x="56" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="1.6" fill="#F97316">SETUP GUIADO · MOTOR ARM64 · UN SOLO COMANDO</text>
+
+  <g id="steps">
+    <!-- 01 -->
+    <g transform="translate(56 112)">
+      <rect width="257" height="140" rx="14" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="20" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#F97316">01 · INSTALA</text>
+      <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#F4F1EA">Paquete + launcher</text>
+      <text x="20" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#FDBA74">npm i -g</text>
+      <text x="20" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#D7DBE0">@nyxur/opencode</text>
+    </g>
+
+    <!-- 02 -->
+    <g transform="translate(333 112)">
+      <rect width="257" height="140" rx="14" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="20" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#F97316">02 · PREPARA</text>
+      <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#F4F1EA">Motor + binario</text>
+      <text x="20" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#FDBA74">opencode setup</text>
+      <text x="20" y="122" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#8B929B">glibc y arm64</text>
+    </g>
+
+    <!-- 03 -->
+    <g transform="translate(610 112)">
+      <rect width="257" height="140" rx="14" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="20" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#F97316">03 · ARRANCA</text>
+      <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#F4F1EA">Agente listo</text>
+      <text x="20" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#FDBA74">opencode</text>
+      <text x="20" y="122" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#8B929B">XZP disponible</text>
+    </g>
+
+    <!-- 04 -->
+    <g transform="translate(887 112)">
+      <rect width="257" height="140" rx="14" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="20" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#F97316">04 · ACTUALIZA</text>
+      <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="600" fill="#F4F1EA">Paquete → motor</text>
+      <text x="20" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#FDBA74">opencode update</text>
+      <text x="20" y="122" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" fill="#8B929B">con rollback</text>
+    </g>
+
+    <!-- arrows -->
+    <g stroke="#3A4048" stroke-width="2" fill="none">
+      <path d="M317 182 H329"/>
+      <path d="M594 182 H606"/>
+      <path d="M871 182 H883"/>
+    </g>
+    <g fill="#3A4048">
+      <path d="M329 177 l7 5 -7 5 z"/>
+      <path d="M606 177 l7 5 -7 5 z"/>
+      <path d="M883 177 l7 5 -7 5 z"/>
+    </g>
+  </g>
+
+  <text x="600" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#8B929B">6 componentes: sistema · skills · glibc · binario arm64 · xzp agent · update-opencode</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Agente XZP: el toolkit dentro del agente</title>
+  <desc id="desc">El agente XZP usa el toolkit del canal agent de @nyxur/xzp: archivos (read, ls, find, grep), edición (write, patch), seguridad (trash, undo, audit), datos (json), ejecución (exec) y red (http), además de contexto, árbol y almacenamiento Android. Actúa como respaldo si una función de OpenCode falla.</desc>
+
+  <rect width="1200" height="400" rx="28" fill="#0B0C0E"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="398.5" rx="27.25" fill="none" stroke="#23272E" stroke-width="1.5"/>
+
+  <text x="56" y="60" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="38" font-weight="700" fill="#F4F1EA">Agente XZP: el toolkit dentro del agente</text>
+  <text x="56" y="92" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" fill="#8B929B">Archivos, datos, red y ejecución auditada — con respaldo automático.</text>
+
+  <g stroke="#2A2F37" stroke-width="1.5">
+    <path d="M330 163 H424"/>
+    <path d="M330 250 H424"/>
+    <path d="M330 337 H424"/>
+    <path d="M770 163 H870"/>
+    <path d="M770 250 H870"/>
+    <path d="M770 337 H870"/>
+  </g>
+  <g fill="#F97316" opacity="0.8">
+    <circle cx="430" cy="163" r="3.5"/>
+    <circle cx="430" cy="250" r="3.5"/>
+    <circle cx="430" cy="337" r="3.5"/>
+    <circle cx="770" cy="163" r="3.5"/>
+    <circle cx="770" cy="250" r="3.5"/>
+    <circle cx="770" cy="337" r="3.5"/>
+  </g>
+
+  <!-- left tools -->
+  <g id="left-tools" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <g transform="translate(56 130)">
+      <rect width="274" height="66" rx="12" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="16" y="27" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#F4F1EA">Archivos</text>
+      <text x="16" y="51" font-size="17" fill="#8B929B">read · ls · find · grep</text>
+    </g>
+    <g transform="translate(56 217)">
+      <rect width="274" height="66" rx="12" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="16" y="27" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#F4F1EA">Edición</text>
+      <text x="16" y="51" font-size="17" fill="#8B929B">write · patch</text>
+    </g>
+    <g transform="translate(56 304)">
+      <rect width="274" height="66" rx="12" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="16" y="27" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#F4F1EA">Seguridad</text>
+      <text x="16" y="51" font-size="17" fill="#8B929B">trash · undo · audit</text>
+    </g>
+  </g>
+
+  <!-- right tools -->
+  <g id="right-tools" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <g transform="translate(870 130)">
+      <rect width="274" height="66" rx="12" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="16" y="27" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#F4F1EA">Datos</text>
+      <text x="16" y="51" font-size="17" fill="#8B929B">json</text>
+    </g>
+    <g transform="translate(870 217)">
+      <rect width="274" height="66" rx="12" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="16" y="27" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#F4F1EA">Ejecución</text>
+      <text x="16" y="51" font-size="17" fill="#8B929B">exec</text>
+    </g>
+    <g transform="translate(870 304)">
+      <rect width="274" height="66" rx="12" fill="#111419" stroke="#2A2F37" stroke-width="1.5"/>
+      <text x="16" y="27" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#F4F1EA">Red</text>
+      <text x="16" y="51" font-size="17" fill="#8B929B">http</text>
+    </g>
+  </g>
+
+  <!-- core -->
+  <g id="core">
+    <rect x="430" y="150" width="340" height="200" rx="18" fill="#14171C" stroke="#F97316" stroke-width="1.5" stroke-opacity="0.55"/>
+    <text x="600" y="182" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="1.6" fill="#F97316">CANAL AGENT 2.x</text>
+    <text x="600" y="220" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#F4F1EA">agente XZP</text>
+    <text x="600" y="250" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#D7DBE0">context · tree · android</text>
+    <line x1="474" y1="268" x2="726" y2="268" stroke="#2A2F37" stroke-width="1.5"/>
+    <text x="600" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#FDBA74">XZP_AGENT_MODE=1</text>
+    <text x="600" y="324" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" fill="#8B929B">respaldo si OpenCode falla</text>
+  </g>
+</svg>

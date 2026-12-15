@@ -1,0 +1,55 @@
+{
+  "name": "@nyxur/opencode",
+  "version": "2.3.0",
+  "description": "Cliente adaptado de OpenCode para Termux/Android con motor integrado, sistema de agentes y skills completas.",
+  "bin": {
+    "opencode": "bin/opencode.js"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0",
+    "lint": "node --check bin/opencode.js && for f in lib/*.js; do node --check $f; done"
+  },
+  "keywords": [
+    "opencode",
+    "termux",
+    "android",
+    "ai",
+    "coding-assistant",
+    "cli",
+    "terminal",
+    "llm",
+    "agent",
+    "gpt",
+    "claude",
+    "gemini"
+  ],
+  "author": "nyxur",
+  "license": "MIT",
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "preferUnplugged": true,
+  "files": [
+    "bin/opencode.js",
+    "bin/opencode.bin",
+    "lib/",
+    "skills/",
+    "assets/",
+    "README.md",
+    "UNOFFICIAL.md",
+    "scripts/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farllirs/opencode-termux.git"
+  },
+  "bugs": {
+    "url": "https://github.com/farllirs/opencode-termux/issues"
+  },
+  "homepage": "https://github.com/farllirs/opencode-termux#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}
