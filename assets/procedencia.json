@@ -1,0 +1,70 @@
+{
+  "esquema": 1,
+  "politica": "Las copias oficiales del logo OpenCode y los subiconos de perfil se mantienen byte por byte. Los SVG existentes del proyecto se conservan sin cambios.",
+  "archivos": [
+    {
+      "ruta": "assets/personajes/nagi-subicon.svg",
+      "autoria": "farllirs, titular de los personajes",
+      "tratamiento": "copia exacta; no editada ni exportada",
+      "estado": "copia exacta del original",
+      "fuente": "https://github.com/farllirs/farllirs/tree/main/personajes",
+      "sha256": "d2923b4463aa9bce6bfd619f96a6c9158bda197c5d170bdd8a332d05e697f556"
+    },
+    {
+      "ruta": "assets/personajes/rena-subicon.svg",
+      "autoria": "farllirs, titular de los personajes",
+      "tratamiento": "copia exacta; no editada ni exportada",
+      "estado": "copia exacta del original",
+      "fuente": "https://github.com/farllirs/farllirs/tree/main/personajes",
+      "sha256": "81067fac741e5b4ee8e92c5567f3b947ac9237e2a6266b20c3fd7a80abfb5723"
+    },
+    {
+      "ruta": "assets/personajes/soi-subicon.svg",
+      "autoria": "farllirs, titular de los personajes",
+      "tratamiento": "copia exacta; no editada ni exportada",
+      "estado": "copia exacta del original",
+      "fuente": "https://github.com/farllirs/farllirs/tree/main/personajes",
+      "sha256": "e28f731c244237e7f72b7d7eb55ab3d49bed02a2ad5c84d85f27e0b705362d78"
+    },
+    {
+      "ruta": "assets/brand/opencode-logo-dark-square.png",
+      "autoria": "anomalyco/opencode, marca oficial de OpenCode",
+      "tratamiento": "copia exacta; no editada ni rasterizada",
+      "estado": "copia exacta de marca oficial",
+      "fuente": "https://opencode.ai/brand",
+      "sha256": "92dcd82b854ed4ba2e3cfb7673ee3dac142d37b2b84997969f80d9f10e27888e"
+    },
+    {
+      "ruta": "assets/brand/opencode-logo-light-square.png",
+      "autoria": "anomalyco/opencode, marca oficial de OpenCode",
+      "tratamiento": "copia exacta; no editada ni rasterizada",
+      "estado": "copia exacta de marca oficial",
+      "fuente": "https://opencode.ai/brand",
+      "sha256": "20e4b24904da4787e73d3aab91d57fddacf5c8753d44da8cc09646d916b23fc8"
+    },
+    {
+      "ruta": "assets/readme/hero.svg",
+      "autoria": "recurso de marca existente en el repositorio nyxur-opencode",
+      "tratamiento": "ninguno durante este rediseño",
+      "estado": "existente",
+      "fuente": "historial del repositorio nyxur-opencode",
+      "sha256": "581d2dc890744dfccf696126c1f1872c74ad956238c3ef32144f56e77b53fff7"
+    },
+    {
+      "ruta": "assets/readme/workflow.svg",
+      "autoria": "recurso de marca existente en el repositorio nyxur-opencode",
+      "tratamiento": "ninguno durante este rediseño",
+      "estado": "existente",
+      "fuente": "historial del repositorio nyxur-opencode",
+      "sha256": "a7796505ba1fbfb562210fc2961e30da54a950943fe48e5b7058431732acb80c"
+    },
+    {
+      "ruta": "assets/readme/xzp-toolkit.svg",
+      "autoria": "recurso de marca existente en el repositorio nyxur-opencode",
+      "tratamiento": "ninguno durante este rediseño",
+      "estado": "existente",
+      "fuente": "historial del repositorio nyxur-opencode",
+      "sha256": "1efea9440c0b623737e1d7078a11fed05edbfd320b19e0ed3c4dc114f9ac2c8d"
+    }
+  ]
+}

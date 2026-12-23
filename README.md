@@ -1,170 +1,118 @@
-# @nyxur/opencode
+# Nyxur OpenCode para Termux
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/npm/@nyxur/opencode@2.3.0/assets/readme/hero.svg" width="100%" alt="@nyxur/opencode: OpenCode para Termux/Android con motor arm64 integrado, setup guiado y agente XZP; terminal con la salida real de opencode --version">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/opencode-logo-dark-square.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/opencode-logo-light-square.png">
+    <img src="assets/brand/opencode-logo-light-square.png" width="64" alt="Logo cuadrado oficial de OpenCode, variante para fondo claro">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@nyxur/opencode"><img src="https://img.shields.io/npm/v/@nyxur/opencode?style=flat-square&logo=npm&color=C2410C" alt="Versión en npm"></a>
-  <a href="https://www.npmjs.com/package/@nyxur/opencode"><img src="https://img.shields.io/npm/dm/@nyxur/opencode?style=flat-square&logo=npm&color=C2410C" alt="Descargas en npm"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/npm/l/@nyxur/opencode?style=flat-square&color=C2410C" alt="Licencia MIT"></a>
-  <a href="https://github.com/farllirs"><img src="https://img.shields.io/badge/GitHub-farllirs-181717?style=flat-square&logo=github" alt="GitHub de farllirs"></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/banner-dark/personalizado.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/banner-light/personalizado.png">
+    <img src="assets/generated/banner-light/personalizado.png" alt="Nyxur OpenCode v2.6.7: motor OpenCode para Termux y Android ARM64">
+  </picture>
 </p>
 
-Cliente de **OpenCode** adaptado para **Termux/Android**: motor arm64 integrado, setup guiado, agente XZP y actualización con rollback. Un comando y a trabajar.
+<p align="center">
+  <a href="https://github.com/farllirs/opencode-termux/releases/tag/v2.6.7"><img src="https://img.shields.io/badge/release-v2.6.7-2878c8?style=flat-square" alt="Release preparado: v2.6.7"></a>
+  <a href="https://github.com/farllirs/opencode-termux"><img src="https://img.shields.io/badge/plataforma-Termux%20%2F%20Android-3f7d65?style=flat-square" alt="Termux y Android"></a>
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/licencia-MIT-6c7280?style=flat-square" alt="Licencia MIT"></a>
+</p>
 
-> **Fork no oficial** de [OpenCode](https://github.com/anomalyco/opencode) (licencia MIT). El motor y el código original pertenecen a sus autores; este paquete añade la adaptación para Termux/Android.
+**OpenCode v2.6.7 adaptado para Termux y Android ARM64.** Un launcher Nyxur prepara el motor, conserva los comandos nativos y añade el toolkit de agentes XZP.
 
-## Instalación rápida
+> Fork no oficial de [OpenCode](https://github.com/anomalyco/opencode). El motor y el código original pertenecen a sus autores; este repositorio mantiene la adaptación para Termux/Android.
 
-Requisitos: **Termux** en Android (aarch64 recomendado) y **Node.js 18+**. El setup instala el resto.
+## Descargar e instalar
+
+La release `v2.6.7` incluye el paquete instalable `nyxur-opencode-2.6.7.tgz`, el checksum SHA-256 y el código fuente de esta versión.
 
 ```bash
-npm install -g @nyxur/opencode
+curl -LO https://github.com/farllirs/opencode-termux/releases/download/v2.6.7/nyxur-opencode-2.6.7.tgz
+curl -LO https://github.com/farllirs/opencode-termux/releases/download/v2.6.7/SHA256SUMS
+sha256sum -c SHA256SUMS
+npm install -g ./nyxur-opencode-2.6.7.tgz
 opencode setup
 opencode
 ```
 
-`opencode setup` es interactivo y deja el motor, el binario y las skills listos. Después, `opencode` arranca el agente.
-
-## Primer arranque
-
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/npm/@nyxur/opencode@2.3.0/assets/readme/workflow.svg" width="100%" alt="Flujo de cuatro pasos: instalar el paquete npm, preparar motor y binario con opencode setup, arrancar el agente y actualizar en orden paquete-motor con rollback">
-</p>
-
-El setup instala paso a paso, en este orden:
-
-1. **Base del sistema** — `pkg update` + `nodejs`, `git`, `curl`, `openssh`.
-2. **Skills** — `python3`, `ripgrep`, `jq`, `yq`, `unzip`, `tar`.
-3. **Motor glibc** — `glibc-repo` y `glibc-runner` **por separado**; instalarlos juntos falla.
-4. **Binario arm64** — descargado del release oficial, parcheado (`patchelf --set-interpreter`) y verificado antes de instalarse.
-5. **@nyxur/xzp** — toolkit agente (canal agent): archivos, datos, red y ejecución.
-6. **Skills del paquete** — `update-opencode` se copia a `~/.config/opencode/skills/`.
-
-Si la descarga del binario falla, el sistema ejecuta automáticamente el script de recuperación incluido (`scripts/setup-opencode.sh`) **sin volver a descargar opencode** (`SKIP_OPENCODE_INSTALL=1`) y reintenta la descarga.
-
-## Comandos del launcher
-
-La forma canónica es `:nx <comando>`. Los alias con `/` siguen funcionando. **Los comandos que no pertenecen al paquete pasan intactos al motor**: el launcher no responde "comando desconocido" ni tapa la interfaz original.
-
-| Comando | Descripción |
-|---|---|
-| `opencode setup` / `:nx setup` | Instalación interactiva del sistema |
-| `:nx update` | Paquete npm primero, motor después (`--check`, `--package`, `--engine`) |
-| `opencode --agent <nombre>` | Usar un agente específico |
-| `opencode --no-banner` | Omitir el banner animado |
-| `opencode --bypass` | Iniciar con permisos totales |
-| `:nx doctor` | Diagnóstico completo (`--fix` repara) |
-| `:nx fix-perms` | Reparar permisos del sistema |
-| `:nx clean` | Limpiar caché y temporales |
-| `:nx version` | Información de versión (`--json`) |
-| `:nx changelog` | Historial de cambios |
-| `:nx help` | Ayuda del launcher + ayuda nativa del motor |
-
-### Agentes
-
-| Comando | Descripción |
-|---|---|
-| `:nx agents` | Listar agentes configurados |
-| `:nx create-agent` | Crear un agente personalizado |
-| `:nx delete-agent` | Eliminar un agente existente |
-| `:nx rename-agent` | Renombrar un agente existente |
-| `:nx import-agents` | Importar agentes desde archivos `.md` |
-
-## Agente XZP
-
-<p align="center">
-  <img src="https://cdn.jsdelivr.net/npm/@nyxur/opencode@2.3.0/assets/readme/xzp-toolkit.svg" width="100%" alt="El agente XZP reúne las herramientas del canal agent de xzp: archivos, edición, seguridad, datos, ejecución y red, más contexto, árbol y almacenamiento Android, como respaldo si OpenCode falla">
-</p>
-
-El paquete incluye el agente **XZP**, preconfigurado con reglas para Termux/Android y el toolkit del canal **agent** de `@nyxur/xzp`:
-
-- Archivos (`xzp read`, `xzp ls`, `xzp find`, `xzp grep`).
-- Edición atómica con backup (`xzp write`, `xzp patch`).
-- Datos JSON (`xzp json`).
-- Ejecución auditada (`xzp exec`).
-- Red (`xzp http`).
-- Borrado reversible (`xzp trash`, `xzp undo`, `xzp audit`).
-- Contexto y árbol del proyecto (`xzp context`, `xzp tree`).
-- Almacenamiento Android (`xzp android`) y shell segura (`xzp safe-shell`).
-- Modo agente (`XZP_AGENT_MODE=1`, `xzp --agent-on`).
-
-Si una función de OpenCode falla o no existe, XZP usa su toolkit como respaldo antes de recurrir a shell cruda.
-
-## Actualizar
-
-Orden de seguridad obligatorio: **primero el paquete npm, después el motor**.
+También se podrá instalar desde npm cuando se publique la versión sincronizada:
 
 ```bash
-opencode update           # paquete npm primero; luego el motor
-opencode update --check   # solo comprueba ambos
-opencode update --package # solo el paquete npm
-opencode update --engine  # solo el motor
-opencode update --force   # reinstala aunque sea la misma versión
+npm install -g @nyxur/opencode@2.6.7
+opencode setup
 ```
 
-Flujo automático:
+Requisitos: Termux en Android ARM64 y Node.js 18 o posterior. `opencode setup` prepara el motor glibc, el binario y las skills.
 
-1. Consulta `@nyxur/opencode` en el registry de npm.
-2. Si hay versión nueva, instala el paquete primero (`npm install -g`) para que el launcher y la UI queden al día.
-3. Después consulta el último release de `anomalyco/opencode` en GitHub.
-4. Descarga el binario arm64, le fija el intérprete glibc (`patchelf --set-interpreter`) y lo ejecuta **directo** para verificar.
-5. Solo si la verificación pasa, reemplaza `bin/opencode.bin` de forma atómica y actualiza `ENGINE_VERSION`, con rollback temporal si algo falla.
+## OpenCode en Termux
 
-Al arrancar, si hay paquete nuevo se ofrece **primero**; el motor se ofrece después. La autoupdate interna del binario queda desactivada (`OPENCODE_DISABLE_AUTOUPDATE=1`) para evitar el error de actualización en Termux.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/ui-dark/personalizado.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/generated/ui-light/personalizado.png">
+  <img src="assets/generated/ui-light/personalizado.png" alt="Ilustración conceptual de OpenCode en Termux con sesión, archivos, agentes y toolkit XZP; no es una captura real">
+</picture>
 
-También sigue disponible la skill `update-opencode` con el flujo completo.
+La pantalla es una ilustración original generada con HTML y Minasuki Render 1.2.0; representa el flujo de terminal y no es una captura real del motor.
+
+## Qué incluye
+
+- **Motor OpenCode v2.6.7** para Android ARM64, incluido en el paquete de esta versión.
+- **Setup guiado** para instalar dependencias del sistema, glibc-runner, motor y skills.
+- **Launcher Nyxur** con ayuda, diagnóstico, agentes, temas y actualización.
+- **Agente XZP** con herramientas de archivos, edición, datos, red y ejecución.
+- **Actualización en orden seguro:** primero el paquete npm y después el motor oficial; cada componente informa su versión por separado.
+- **Arranque administrado en Termux:** OpenCode v2 usa un servicio cliente/servidor; el launcher inicia el servicio mediante `grun` para evitar que `ld.so` intente cargar `serve` como biblioteca.
+
+## Comandos
+
+| Comando | Acción |
+|---|---|
+| `opencode setup` | Preparar o reparar el entorno |
+| `opencode update` | Consultar y actualizar paquete y motor |
+| `opencode update --check` | Consultar versiones sin instalar |
+| `opencode update --package` | Actualizar el paquete npm |
+| `opencode update --engine` | Actualizar solo el motor |
+| `:nx doctor` | Revisar componentes y rutas |
+| `:nx agents` | Ver agentes configurados |
+| `:nx ui` | Ajustar tema, banner y animaciones del launcher |
+| `:nx help` | Ayuda del launcher y del motor |
+
+Los comandos que no pertenecen a Nyxur pasan al motor OpenCode.
+
+## Versiones y releases
+
+Este paquete se sincroniza con la versión del motor incluido: **paquete v2.6.7 · motor v2.6.7**. La release publica un tarball instalable con el launcher, el binario y los recursos del paquete. GitHub también ofrece el código fuente comprimido de la etiqueta.
+
+- [Releases y descargas](https://github.com/farllirs/opencode-termux/releases)
+- [Registro de cambios](https://github.com/farllirs/opencode-termux/commits/main/)
+- [Paquete npm `@nyxur/opencode`](https://www.npmjs.com/package/@nyxur/opencode)
+- [OpenCode original](https://github.com/anomalyco/opencode)
 
 ## Solución de problemas
 
-| Problema | Causa | Solución |
-|---|---|---|
-| `Motor no encontrado` | Falta `glibc-runner` | `opencode setup` o `pkg install glibc-repo -y && pkg install glibc-runner -y` |
-| `El engine no coincide con el binario` | Versiones desalineadas | `opencode update` |
-| El setup se queda en la descarga del binario | Red interrumpida | El sistema reintenta 3 veces y usa `scripts/setup-opencode.sh` como fallback |
-| `:nx doctor` marca checks en rojo | Componentes rotos | `opencode doctor --fix` repara automáticamente |
-| Permisos denegados al ejecutar | binario sin `+x` | `opencode /fix-perms` |
-| `serve: cannot open shared object file` (código 127) | binario v2 lanzado con `grun` o sin parchear | `opencode update --force` |
-
-Si nada funciona: `opencode setup` o `opencode update --force`.
-
-## Características
-
-| Característica | Detalle |
+| Síntoma | Qué revisar |
 |---|---|
-| Binario integrado | Engine v2.4.4 (arm64, parcheado y verificado) |
-| Motor glibc | `glibc-repo` + `glibc-runner` por separado |
-| Multi-arquitectura | arm64, x64, arm |
-| Modelo por defecto | `opencode/deepseek-v4.1-flash-free` (gratis) |
-| Actualización | `opencode update` (verificación, reemplazo atómico y rollback) |
-| Recuperación | Script `scripts/setup-opencode.sh` dentro del paquete |
+| `Motor no encontrado` | Ejecuta `opencode setup` para instalar glibc-runner y el motor. |
+| `serve: cannot open shared object file` | Inicia OpenCode desde el launcher Nyxur; el servicio debe pasar por `grun`. |
+| El launcher avisa que las versiones no coinciden | Ejecuta `opencode update` y revisa paquete y motor por separado. |
+| El motor no inicia después de una descarga | Ejecuta `opencode setup`; el launcher conserva el motor anterior si la instalación falla. |
 
-## Roadmap
+## Licencia y autoría
 
-- [x] Binario integrado en el paquete
-- [x] Setup interactivo guiado
-- [x] Sistema de recuperación (fallback a script)
-- [x] Skill de actualización dentro de opencode
-- [x] Autoactualización del motor integrada (`opencode update`)
-- [ ] Compresión del binario para npm y git
-- [ ] Plugins de terceros
+El launcher Nyxur se distribuye bajo [MIT](https://opensource.org/licenses/MIT). El motor OpenCode original se rige por la licencia y autoría de [anomalyco/opencode](https://github.com/anomalyco/opencode). El logo de OpenCode se usa sin cambios conforme a las [guías oficiales de marca](https://opencode.ai/brand). OpenCode y su logo son marcas de Anomaly; este fork no implica patrocinio ni afiliación.
 
-## Contribuir
+**farllirs** · [GitHub](https://github.com/farllirs) · [npm](https://www.npmjs.com/~nyxur)
 
-1. Fork del repositorio.
-2. Rama con la funcionalidad: `git checkout -b feature/nombre`.
-3. Commit y push: `git commit -m "feat: descripción"`.
-4. Pull request.
+<p align="center">
+  <img src="assets/personajes/soi-subicon.svg" width="28" alt="Subicono decorativo original: gato">
+  &nbsp;&nbsp;
+  <img src="assets/personajes/rena-subicon.svg" width="28" alt="Subicono decorativo original: calavera">
+  &nbsp;&nbsp;
+  <img src="assets/personajes/nagi-subicon.svg" width="28" alt="Subicono decorativo original: estrella">
+</p>
 
-## Licencia
-
-Distribuido bajo la licencia [MIT](https://opensource.org/licenses/MIT).
-
-El motor y el código de OpenCode original están sujetos a la [licencia MIT del proyecto OpenCode](https://github.com/anomalyco/opencode/blob/dev/LICENSE) y a sus autores. Este paquete solo añade la adaptación para Termux/Android.
-
-## Autor
-
-**farllirs** — [GitHub](https://github.com/farllirs) · [npm](https://www.npmjs.com/~nyxur)
-
-> **Nota:** Este proyecto es un fork modificado y no oficial. Ver [UNOFFICIAL.md](./UNOFFICIAL.md).
+<p align="center"><sub>Subiconos decorativos del perfil; uso sujeto a las <a href="https://github.com/farllirs/farllirs/blob/main/personajes/LICENCIA-PERSONAJES.md">condiciones de uso de los personajes</a>.</sub></p>

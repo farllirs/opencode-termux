@@ -1,6 +1,6 @@
 {
   "name": "@nyxur/opencode",
-  "version": "2.3.0",
+  "version": "2.6.7",
   "description": "Cliente adaptado de OpenCode para Termux/Android con motor integrado, sistema de agentes y skills completas.",
   "bin": {
     "opencode": "bin/opencode.js"
@@ -8,7 +8,8 @@
   "type": "module",
   "scripts": {
     "test": "echo \"No tests specified\" && exit 0",
-    "lint": "node --check bin/opencode.js && for f in lib/*.js; do node --check $f; done"
+    "lint": "node --check bin/opencode.js && for f in lib/*.js; do node --check $f; done",
+    "pack:release": "bash scripts/build-release.sh"
   },
   "keywords": [
     "opencode",

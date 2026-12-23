@@ -1,0 +1,82 @@
+{
+  "esquema": 1,
+  "comando": "node tools/activos/generar.mjs <proyecto> --recetas personalizado --out assets/generated/ui-light --motor Minasuki Render --formato png --html /data/data/com.termux/files/usr/tmp/nyxur-branding/screen-light.html",
+  "proyecto": "@nyxur/opencode",
+  "generador": {
+    "herramienta": "sorena-activos",
+    "version": "0.3.0"
+  },
+  "generado_en": "2026-12-23",
+  "paleta": {
+    "nombre": "SORENA"
+  },
+  "motor": {
+    "nombre": "minasuki-render",
+    "version": "1.2.0",
+    "via": "Minasuki Render"
+  },
+  "estadisticas": {
+    "version": "2.6.7",
+    "licencia": "MIT",
+    "archivos": 35,
+    "bytes": 265155985,
+    "lineas": 3828,
+    "lenguajes": [
+      {
+        "nombre": "JavaScript",
+        "porcentaje": 98.5,
+        "bytes": 136518,
+        "archivos": 14
+      },
+      {
+        "nombre": "Shell",
+        "porcentaje": 1.5,
+        "bytes": 2146,
+        "archivos": 1
+      }
+    ],
+    "pruebas": 0,
+    "readme": {
+      "ruta": "README.md",
+      "lineas": 170,
+      "palabras": 1152,
+      "secciones": 13,
+      "imagenes": 7,
+      "enlaces": 10
+    },
+    "git": {
+      "disponible": true,
+      "commits": 1,
+      "rama": "main",
+      "ultimoCommit": "2026-12-14",
+      "fuente": "git (solo lectura)"
+    },
+    "fuentes": {
+      "conteo": "recorrido de archivos; excluye .git, node_modules, dist, build, coverage y similares",
+      "lenguajes": "extensión de archivo; porcentaje por bytes",
+      "lineas": "líneas de archivos de texto de hasta 512 kB; Markdown y texto van a documentación",
+      "pruebas": "archivos *.test.*, *.spec.*, test_*.py, *_test.go, Test.java; casos por test( e it( u homólogos",
+      "readme": "README.md en la raíz"
+    }
+  },
+  "recetas": [
+    "personalizado"
+  ],
+  "archivos": [
+    {
+      "ruta": "personalizado.png",
+      "receta": "personalizado",
+      "formato": "png",
+      "tema": null,
+      "ancho": 1200,
+      "alto": 680,
+      "bytes": 34439,
+      "sha256": "221c29e3db4f6b898349203ed5fd74f215d96ab4d92a864505ee07828d47303b",
+      "alt": "Interfaz conceptual de OpenCode en Termux, ilustración generada en tema claro, no es captura real.",
+      "descripcion": "Plantilla HTML propia renderizada por el motor.",
+      "fidelidad": "documentada",
+      "motor": "minasuki-render 1.2.0"
+    }
+  ],
+  "avisos": []
+}
